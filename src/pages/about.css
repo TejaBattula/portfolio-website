@@ -77,19 +77,19 @@
     width: 100%;
 }
 .frntd-per{
-    width: 75%;
+    width: 85%;
     height: 5px;
     border-radius: 5px;
     background-color: blueviolet;
 }
 .bcknd-per{
-    width: 65%;
+    width: 85%;
     height: 5px;
     border-radius: 5px;
     background-color: blueviolet;
 }
 .db-per{
-    width: 75%;
+    width: 80%;
     height: 5px;
     border-radius: 5px;
     background-color: blueviolet;
