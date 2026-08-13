@@ -20,7 +20,7 @@ export const Home= ({setmailsent,ismailsent}) => {
         <div className="home-left">
           <div className="about-me">
             <h2><span style={{fontSize:"40px"}}>Hi!</span> I'm Tejaswini</h2>
-            <h1>Full Stack Developer</h1>
+            <h1>MERN Stack Developer</h1>
             <p>I build responsive, modern, and user-friendly web applications using HTML,
                CSS, JavaScript, React, Node.js,SQL and MongoDB.
                 I'm passionate about solving real-world problems through technology and continuously
