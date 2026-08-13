@@ -14,16 +14,16 @@ export const About = () => {
             
             <div>
               <p>Frontend</p>
-              <div className='frntd-per'></div><span>75%</span>
+              <div className='frntd-per'></div><span>85%</span>
             </div>
             <div>
               <p>Backend</p>
-              <div className='bcknd-per'></div><span>65%</span>
+              <div className='bcknd-per'></div><span>85%</span>
               
             </div>
             <div>
               <p>Database</p>
-              <div className='db-per'></div><span>75%</span>
+              <div className='db-per'></div><span>80%</span>
               
             </div>
           </div>
