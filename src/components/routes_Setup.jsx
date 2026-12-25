@@ -4,6 +4,7 @@ import About from '../pages/about'
 import Projects from '../pages/projects'
 import Contact from '../pages/contact'
 import Navbar from './navbar'
+import Footer from './footer'
 import { useState } from 'react'
 export const RoutesSetup = () => {
   const[ismailsent,setmailsent]=useState("")
@@ -17,6 +18,7 @@ export const RoutesSetup = () => {
             <Route path='/projects' element={<Projects/>}/>
             <Route path='/contact' element={<Contact setmailsent={setmailsent} ismailsent={ismailsent}/>}/>
         </Routes>
+      <Footer/>
     </>
   )
 }
