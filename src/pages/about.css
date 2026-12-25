@@ -1,178 +1,227 @@
-.about-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-}
-
-.about-section {
+.about-intro {
   display: flex;
-  flex-direction: column;
-  gap: 40px;
-  padding: 40px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  gap: 64px;
+  align-items: flex-start;
 }
 
-.about-info {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.55;
-  font-weight: 400;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
+.about-header {
+  flex: 1 1 0;
+  margin-bottom: 0;
 }
 
-.skill-rating {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
-}
-
-.rating-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.rating-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 15px;
-}
-
-.rating-head p {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.rating-head span {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.rating-track {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  overflow: hidden;
-}
-
-.rating-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
-  transform-origin: left;
-  animation: bar-grow 1.2s var(--ease) both;
-}
-
-@keyframes bar-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.know-technologies {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.skill-head {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-left: 4px;
-}
-
-.skill-card {
+.about-body {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  flex: 1 1 0;
+  padding-top: 32px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.about-lead {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.about-columns {
+  display: flex;
+  gap: 64px;
+  margin-top: 96px;
+}
+
+.about-block {
+  flex: 1 1 0;
+}
+
+.block-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--ink);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.journey-item {
+  display: flex;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.journey-label {
+  flex: 0 0 96px;
+  padding-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.journey-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.journey-text {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.interests li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.3s var(--ease), padding-left 0.4s var(--ease);
+}
+
+.interests li::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-line);
+  transition: background-color 0.3s var(--ease);
+}
+
+.interests li:hover {
+  color: var(--primary);
+  padding-left: 8px;
+}
+
+.interests li:hover::after {
+  background: var(--primary);
+}
+
+.toolkit {
+  margin-top: 96px;
+}
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.toolkit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
 }
 
-.skill-card:hover {
-  border-color: var(--primary-line);
+.toolkit-group:hover {
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
-.skill-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--ink);
+.toolkit-group.learning {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--primary-line);
 }
 
-.skill-info {
+.toolkit-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toolkit-group.learning .toolkit-title {
+  color: var(--primary);
+}
+
+.toolkit-items {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.skill-img {
+.toolkit-items li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px 8px 8px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-.skill-img:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary-line);
-}
-
-.skill-img img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  border-radius: 6px;
-  background: var(--surface);
-  padding: 2px;
-}
-
-.skill-img p {
-  font-size: 14px;
+  gap: 12px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
 }
 
-@media screen and (max-width: 900px) {
-  .about-card {
-    grid-template-columns: 1fr;
+.toolkit-items img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.toolkit-group.learning .toolkit-items li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 9px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+@media (max-width: 960px) {
+  .toolkit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (max-width: 560px) {
-  .about-section {
-    padding: 28px 22px;
+@media (max-width: 820px) {
+  .about-intro,
+  .about-columns {
+    flex-direction: column;
     gap: 32px;
   }
 
-  .about-info {
-    font-size: 19px;
+  .about-body {
+    padding-top: 0;
   }
 
-  .skill-card {
-    padding: 20px;
+  .about-columns {
+    gap: 64px;
+    margin-top: 72px;
+  }
+
+  .toolkit {
+    margin-top: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolkit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .journey-label {
+    flex-basis: auto;
   }
 }

@@ -4,47 +4,72 @@ import { useNavigate } from 'react-router-dom'
 import About from './about'
 import Projects from './projects'
 import Contact from './contact'
-export const Home= ({setmailsent,ismailsent}) => {
+
+const roles = ['Aspiring AI/ML Engineer', 'Full Stack Developer', 'B.Tech Student']
+
+export const Home = ({ setmailsent, ismailsent }) => {
   const navigate = useNavigate()
 
-  function handleAbout(){
-    navigate('/about')
-  }
-  function handleProjects(){
-    navigate('/projects')
-  }
   return (
     <main>
-      <div className={ismailsent=="true"?'home-page blur':'home-page'}>
+      <div className={ismailsent === "true" ? 'home-page blur' : 'home-page'}>
         <div className="home-left">
-          <div className="about-me">
-            <p className="hero-greeting">
-              <span className="hero-hi">Hi!</span> I&apos;m Tejaswini
-            </p>
-            <h1>MERN Stack <em>Developer</em></h1>
-            <p className="hero-desc">I build responsive, modern, and user-friendly web applications using HTML,
-               CSS, JavaScript, React, Node.js,SQL and MongoDB.
-                I&apos;m passionate about solving real-world problems through technology and continuously
-                 improving my skills in full-stack development and data structures.</p>
-          </div>
+          <p className="hero-kicker">
+            <span className="hero-dot" aria-hidden="true"></span>
+            RGUKT Srikakulam &middot; Open to internships
+          </p>
+
+          <h1 className="hero-title">
+            Teja <em>Battula</em>
+          </h1>
+
+          <ul className="hero-roles" aria-label="Roles">
+            {roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
+
+          <p className="hero-desc">
+            I build practical web applications across the stack, and I&apos;m growing into
+            artificial intelligence and machine learning &mdash; learning to turn ideas into
+            intelligent, scalable products.
+          </p>
+
           <div className="navigate-btns">
-            <button onClick={handleAbout} className='btn btn-primary about-btn'>
-              About me <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <button onClick={() => navigate('/projects')} className='btn btn-primary'>
+              View my work <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
-            <button onClick={handleProjects} className='btn btn-outline project-btn'>Projects</button>
+            <button onClick={() => navigate('/about')} className='btn btn-outline'>
+              About me
+            </button>
           </div>
-          <div className="social-media">
-            <a href="http://github.com/TejaBattula/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of Tejaswini">
+
+          <div className="hero-links">
+            <a
+              className="text-link"
+              href="https://github.com/TejaBattula/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <i className="fa-brands fa-github" aria-hidden="true"></i>
-              <span>github.com/TejaBattula</span>
+              GitHub
+            </a>
+            <a className="text-link" href="mailto:tejaswinibattula9@gmail.com">
+              <i className="fa-regular fa-envelope" aria-hidden="true"></i>
+              Email
             </a>
           </div>
         </div>
-        <div className="home-right">
-          <div className="hero-frame">
-            <img src="main-image.png" alt="Illustrated portrait of Tejaswini" />
+
+        <figure className="home-right">
+          <div className="hero-arch">
+            <img src="main-image.png" alt="Illustrated portrait of Teja Battula" />
           </div>
-        </div>
+          <figcaption className="hero-caption">
+            <span>Currently exploring</span>
+            AI &middot; Machine Learning &middot; Data Analytics
+          </figcaption>
+        </figure>
       </div>
 
       <section id="about">
@@ -56,7 +81,7 @@ export const Home= ({setmailsent,ismailsent}) => {
       </section>
 
       <section id="contact">
-        <Contact setmailsent={setmailsent} ismailsent={ismailsent}/>
+        <Contact setmailsent={setmailsent} ismailsent={ismailsent} />
       </section>
     </main>
   )

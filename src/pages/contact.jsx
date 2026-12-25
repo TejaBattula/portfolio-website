@@ -1,25 +1,28 @@
 import { useState } from "react";
 import "./contact.css";
 
-export const Contact = ({setmailsent,ismailsent}) => {
-  const [isloading,setloading]=useState(false)
-  const [form,setform] = useState({
-    name :"",
-    email : "",
-    subject : "",
-    message : ""
-  })
+const emptyForm = {
+  name: "",
+  email: "",
+  subject: "",
+  message: ""
+}
 
-  const handleChange = (e)=>{
+export const Contact = ({ setmailsent, ismailsent }) => {
+  const [isloading, setloading] = useState(false)
+  const [form, setform] = useState(emptyForm)
+
+  const handleChange = (e) => {
     setform({
       ...form,
-      [e.target.name] : e.target.value
+      [e.target.name]: e.target.value
     })
   }
 
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      setloading(true)
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setloading(true)
+    try {
       const response = await fetch("https://portfolio-website-ld5u.onrender.com/contact", {
         method: "POST",
         headers: {
@@ -27,73 +30,52 @@ export const Contact = ({setmailsent,ismailsent}) => {
         },
         body: JSON.stringify(form)
       });
-      const data =await response.json();
-      if(data.success==true){
-        setmailsent("true")
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      }
-      else{
-        setmailsent("false")
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      }
-      setloading(false)
-      setform({
-        name :"",
-        email : "",
-        subject : "",
-        message : ""
-      })
-    };
+      const data = await response.json();
+      setmailsent(data.success === true ? "true" : "false")
+      if (data.success === true) setform(emptyForm)
+    } catch {
+      setmailsent("false")
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setloading(false)
+  };
 
   return (
     <div className="contact section">
-      <div className="section-header">
-        <span className="section-eyebrow">Get in touch</span>
-        <h2 className="contact-title section-title">
-          Contact <em>Me</em>
-        </h2>
-      </div>
-
       <div className="contact-container">
-
         <div className="contact-info">
-          <h3>Let&apos;s Connect</h3>
+          <span className="section-eyebrow">Contact</span>
+          <h2 className="section-title contact-title">
+            Let&apos;s build something <em>thoughtful</em>.
+          </h2>
           <p className="contact-lead">
-            I&apos;m always open to discussing new projects, internships,
-            freelance work, or full-time opportunities.
+            I&apos;m open to internships, collaborations and conversations about web
+            development or AI/ML. Send a note and I&apos;ll get back to you.
           </p>
 
-          <ul className="info-list">
-            <li className="info">
-              <span className="info-icon" aria-hidden="true"><i className="fa-regular fa-envelope"></i></span>
-              <div>
-                <h4>Email</h4>
-                <p><a href="mailto:tejaswinibattula9@gmail.com">tejaswinibattula9@gmail.com</a></p>
-              </div>
-            </li>
+          <a className="contact-email" href="mailto:tejaswinibattula9@gmail.com">
+            tejaswinibattula9@gmail.com
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
 
-            <li className="info">
-              <span className="info-icon" aria-hidden="true"><i className="fa-solid fa-phone"></i></span>
-              <div>
-                <h4>Phone</h4>
-                <p><a href="tel:+918978899132">+91 8978899132</a></p>
-              </div>
-            </li>
-
-            <li className="info">
-              <span className="info-icon" aria-hidden="true"><i className="fa-solid fa-location-dot"></i></span>
-              <div>
-                <h4>Location</h4>
-                <p>Andhra Pradesh, India</p>
-              </div>
-            </li>
-          </ul>
+          <dl className="info-list">
+            <div className="info">
+              <dt>Phone</dt>
+              <dd><a href="tel:+918978899132">+91 89788 99132</a></dd>
+            </div>
+            <div className="info">
+              <dt>Location</dt>
+              <dd>Andhra Pradesh, India</dd>
+            </div>
+            <div className="info">
+              <dt>GitHub</dt>
+              <dd>
+                <a href="https://github.com/TejaBattula/" target="_blank" rel="noopener noreferrer">
+                  TejaBattula
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -104,9 +86,9 @@ export const Contact = ({setmailsent,ismailsent}) => {
                 type="text"
                 name="name"
                 value={form.name}
-                placeholder="Your Name"
+                placeholder="Your name"
                 autoComplete="name"
-                onChange={(e)=>{handleChange(e)}}
+                onChange={handleChange}
                 required
               />
             </label>
@@ -117,9 +99,9 @@ export const Contact = ({setmailsent,ismailsent}) => {
                 type="email"
                 name="email"
                 value={form.email}
-                placeholder="Your Email"
+                placeholder="you@example.com"
                 autoComplete="email"
-                onChange={(e)=>{handleChange(e)}}
+                onChange={handleChange}
                 required
               />
             </label>
@@ -131,8 +113,8 @@ export const Contact = ({setmailsent,ismailsent}) => {
               type="text"
               name="subject"
               value={form.subject}
-              placeholder="Subject"
-              onChange={(e)=>{handleChange(e)}}
+              placeholder="What is this about?"
+              onChange={handleChange}
               required
             />
           </label>
@@ -140,46 +122,43 @@ export const Contact = ({setmailsent,ismailsent}) => {
           <label className="field">
             <span>Message</span>
             <textarea
-              rows="6"
+              rows="5"
               name="message"
               value={form.message}
-              placeholder="Your Message"
-              onChange={(e)=>{handleChange(e)}}
+              placeholder="Tell me a little about it"
+              onChange={handleChange}
               required
             ></textarea>
           </label>
 
           <button type="submit" className="btn btn-primary submit-btn" disabled={isloading}>
             {isloading ? (
-              <span className="spinner-container" aria-hidden="true">
-                <span className="spinner"></span>
-              </span>
-            ) : (
-              <i className="fa-regular fa-paper-plane" aria-hidden="true"></i>
-            )}
-            Send Message
-            {isloading ? <span className="sr-only">Sending</span> : null}
+              <span className="spinner" aria-hidden="true"></span>
+            ) : null}
+            {isloading ? "Sending" : "Send message"}
+            {isloading ? null : <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>}
           </button>
         </form>
-
       </div>
-      {
-        ismailsent=="true"?<div className="mail-overlay" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
-        <div className="mail-message">
-          <span className="mail-icon success" aria-hidden="true"><i className="fa-solid fa-check"></i></span>
-          <p id="mail-message-title" className="mail-heading">Thank you for reaching out! 🎉</p>
-          <p>Your message has been sent successfully. I&apos;ll review it and get back to you as soon as possible.</p>
-          <button className="btn btn-outline" onClick={()=>{setmailsent("")}}>cancel</button>
+
+      {ismailsent === "true" || ismailsent === "false" ? (
+        <div className="mail-overlay" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
+          <div className="mail-message">
+            <span className={ismailsent === "true" ? "mail-icon success" : "mail-icon error"} aria-hidden="true">
+              <i className={ismailsent === "true" ? "fa-solid fa-check" : "fa-solid fa-exclamation"}></i>
+            </span>
+            <p id="mail-message-title" className="mail-heading">
+              {ismailsent === "true" ? "Thank you for reaching out." : "Something went wrong."}
+            </p>
+            <p>
+              {ismailsent === "true"
+                ? "Your message has been sent. I'll review it and get back to you as soon as possible."
+                : "Your message couldn't be sent. Please try again later or write to me directly at tejaswinibattula9@gmail.com."}
+            </p>
+            <button className="btn btn-outline" onClick={() => { setmailsent("") }}>Close</button>
+          </div>
         </div>
-        </div>:ismailsent=="false"?<div className="mail-overlay" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
-        <div className="mail-message">
-          <span className="mail-icon error" aria-hidden="true"><i className="fa-solid fa-exclamation"></i></span>
-          <p id="mail-message-title" className="mail-heading">Something went wrong.</p>
-          <p>Your message couldn&apos;t be sent. Please try again later or contact me directly at tejaswinibattula9@gmail.com.</p>
-          <button className="btn btn-outline" onClick={()=>{setmailsent("")}}>cancel</button>
-        </div>
-      </div>:""
-      }
+      ) : null}
     </div>
   );
 };
