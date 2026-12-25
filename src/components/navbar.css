@@ -1,166 +1,195 @@
-.navbar{
-    background-color: rgb(71, 46, 82);
-    height:10vh;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: white;
-    position: sticky;
-    z-index: 10000;
-    top: 15px;
-    border-radius: 30px;
-    margin: auto;
-}
-nav{
-    display: flex;
-    justify-content: space-between;
-    gap: 150px;
-    padding: 20px;
+.navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 14px 24px 0;
 }
 
+.navbar {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 10px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
 
-.toggle-target i{
-    font-size: 20px;
-}
-.toggle-target{
-    display: none;
-    padding: 20px;
+.nav-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.nav-title{
-    margin-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.nav-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
-.nav-title span{
-    font-size: 25px;
-    font-weight: 600;
 
+.nav-title span:last-child {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
-nav a{
-    text-decoration: none;
-    font-size: 17px;
-    color: white;
-    width: auto;
-    padding: 7px;
-    border-radius: 5px;
-    position: relative;
-    cursor: pointer;
-    
+
+.nav-options {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
-.contact-btn{
-    background-color: rgb(150, 51, 241);
+
+.nav-item {
+  position: relative;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.nav-item:hover {
+  color: var(--ink);
+  background: var(--primary-soft);
+}
+
+.nav-item.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translateX(-50%);
+}
+
+.contact-btn {
+  margin-left: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.contact-btn:hover,
+.contact-btn.active {
+  background: var(--primary);
+}
+
+.contact-btn:hover {
+  transform: translateY(-1px);
+}
+
+.toggle-target {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-target i {
+  font-size: 17px;
+}
+
+@media screen and (max-width: 760px) {
+  .navbar-wrap {
+    padding: 12px 14px 0;
+  }
+
+  .navbar {
     border-radius: 20px;
-    width: 100px;
+    padding: 0 10px 0 14px;
+  }
+
+  .nav-title span:last-child {
+    font-size: 17px;
+  }
+
+  .toggle-target {
+    display: inline-flex;
+  }
+
+  .nav-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .nav-options.toggle-bar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-item,
+  .contact-btn {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin: 0;
+  }
+
+  .nav-item.active {
+    background: var(--primary-soft);
+  }
+
+  .nav-item.active::after {
+    display: none;
+  }
+
+  .contact-btn {
+    margin-top: 6px;
     text-align: center;
-}
-.contact-btn:hover{
-    box-shadow: 0px 0px 10px 5px rgb(150, 51, 241);
-}
-.active{
-    color: rgb(179, 157, 201);
-   font-weight: 800;
-    
-}
-
-.nav-item:hover{
-    color: rgb(179, 157, 201);
-}
-.nav-item:hover .nav-load-line{
-    animation: grow 1s ease-in-out;
-    
-    
-}
-@keyframes grow {
-    from{
-        width: 0%;
-    }
-    to{
-        width: 100%;
-    }
-}
-
-@media screen and (max-width :679px) {
-    .navbar{
-        width: 100%;
-        margin: 15px 10px 0px 10px;
-    }
-    .nav-title span{
-        font-size: 20px;
-    }
-    .nav-options{
-        position: absolute;
-        top: 75px;
-        left: 0;
-        right: 0;
-        background: rgb(71, 46, 82);
-    
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-20px);
-    
-        transition: all 0.35s ease;
-    
-        border-radius: 15px;
-    }
-    .nav-options.toggle-bar{
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-    
-    .nav-load-line{
-        display: none;
-    }
-    .nav-item:hover{
-        width: 100%;
-        border: 1px solid rgba(204, 142, 228, 0.103);
-        box-shadow:0px 0px 10px 5px rgba(204, 142, 228, 0.288) ;
-        background-color: rgba(204, 142, 228, 0.288);
-        color: white;
-        font-weight: 800;
-    }
-    .contact-btn{
-        margin: auto;
-        width: 100%;
-        
-    }
-    .toggle-target{
-        display: block;
-    }
-   
-    .toggle-bar{
-        flex-direction: column;
-    }
-    .toggle-target i{
-        font-size: 30px;
-    }
-    .navbar{
-        width: 90%;
-        margin: auto;
-
-    }
-}
-@media screen and (min-width :1024px){
-    .navbar{
-        width: 90%;
-        margin-bottom: 20px;
-    }
-    .nav-load-line{
-        position: absolute;
-        left: 0px;
-        height: 5px;
-        width: 0%;
-        background-color: rgb(179, 157, 201);
-        border-radius: 5px;
-    }
-    .nav-options{
-        
-        justify-content: space-between;
-    }
+  }
 }

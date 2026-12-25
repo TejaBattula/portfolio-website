@@ -14,44 +14,51 @@ export const Home= ({setmailsent,ismailsent}) => {
     navigate('/projects')
   }
   return (
-    <>
-
+    <main>
       <div className={ismailsent=="true"?'home-page blur':'home-page'}>
         <div className="home-left">
           <div className="about-me">
-            <h2><span style={{fontSize:"40px"}}>Hi!</span> I'm Tejaswini</h2>
-            <h1>MERN Stack Developer</h1>
-            <p>I build responsive, modern, and user-friendly web applications using HTML,
+            <p className="hero-greeting">
+              <span className="hero-hi">Hi!</span> I&apos;m Tejaswini
+            </p>
+            <h1>MERN Stack <em>Developer</em></h1>
+            <p className="hero-desc">I build responsive, modern, and user-friendly web applications using HTML,
                CSS, JavaScript, React, Node.js,SQL and MongoDB.
-                I'm passionate about solving real-world problems through technology and continuously
+                I&apos;m passionate about solving real-world problems through technology and continuously
                  improving my skills in full-stack development and data structures.</p>
           </div>
           <div className="navigate-btns">
-            <button onClick={handleAbout} className='about-btn'>About me</button>
-            <button onClick={handleProjects} className='project-btn'>Projects</button>
+            <button onClick={handleAbout} className='btn btn-primary about-btn'>
+              About me <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <button onClick={handleProjects} className='btn btn-outline project-btn'>Projects</button>
           </div>
           <div className="social-media">
-            <a style={{textDecoration:"none"}} href="http://github.com/TejaBattula/"><i className="fa-brands fa-github"></i></a>
+            <a href="http://github.com/TejaBattula/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of Tejaswini">
+              <i className="fa-brands fa-github" aria-hidden="true"></i>
+              <span>github.com/TejaBattula</span>
+            </a>
           </div>
         </div>
         <div className="home-right">
-          <img src="main-image.png" alt="" />
-
+          <div className="hero-frame">
+            <img src="main-image.png" alt="Illustrated portrait of Tejaswini" />
+          </div>
         </div>
-        
-    </div>
-    <section id="about">
-      <About />
-    </section>
+      </div>
 
-    <section id="projects">
-      <Projects />
-    </section>
+      <section id="about">
+        <About />
+      </section>
 
-    <section id="contact">
-      <Contact setmailsent={setmailsent} ismailsent={ismailsent}/>
-    </section>
-    </>
+      <section id="projects">
+        <Projects />
+      </section>
+
+      <section id="contact">
+        <Contact setmailsent={setmailsent} ismailsent={ismailsent}/>
+      </section>
+    </main>
   )
 }
 export default Home

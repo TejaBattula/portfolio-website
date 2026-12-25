@@ -15,12 +15,10 @@ export const Contact = ({setmailsent,ismailsent}) => {
       ...form,
       [e.target.name] : e.target.value
     })
-    
   }
 
     const handleSubmit = async (e) => {
       e.preventDefault();
-      console.log(form);
       setloading(true)
       const response = await fetch("https://portfolio-website-ld5u.onrender.com/contact", {
         method: "POST",
@@ -51,104 +49,138 @@ export const Contact = ({setmailsent,ismailsent}) => {
         subject : "",
         message : ""
       })
-      
-    };  
+    };
 
   return (
-    <section className="contact" id="contact">
-      <h1 className="contact-title">
-        Contact <span>Me</span>
-      </h1>
+    <div className="contact section">
+      <div className="section-header">
+        <span className="section-eyebrow">Get in touch</span>
+        <h2 className="contact-title section-title">
+          Contact <em>Me</em>
+        </h2>
+      </div>
 
       <div className="contact-container">
 
         <div className="contact-info">
-          <h2>Let's Connect</h2>
-          <p>
-            I'm always open to discussing new projects, internships,
+          <h3>Let&apos;s Connect</h3>
+          <p className="contact-lead">
+            I&apos;m always open to discussing new projects, internships,
             freelance work, or full-time opportunities.
           </p>
 
-          <div className="info">
-            <h4>Email</h4>
-            <p>tejaswinibattula9@gmail.com</p>
-          </div>
+          <ul className="info-list">
+            <li className="info">
+              <span className="info-icon" aria-hidden="true"><i className="fa-regular fa-envelope"></i></span>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:tejaswinibattula9@gmail.com">tejaswinibattula9@gmail.com</a></p>
+              </div>
+            </li>
 
-          <div className="info">
-            <h4>Phone</h4>
-            <p>+91 8978899132</p>
-          </div>
+            <li className="info">
+              <span className="info-icon" aria-hidden="true"><i className="fa-solid fa-phone"></i></span>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+918978899132">+91 8978899132</a></p>
+              </div>
+            </li>
 
-          <div className="info">
-            <h4>Location</h4>
-            <p>Andhra Pradesh, India</p>
-          </div>
+            <li className="info">
+              <span className="info-icon" aria-hidden="true"><i className="fa-solid fa-location-dot"></i></span>
+              <div>
+                <h4>Location</h4>
+                <p>Andhra Pradesh, India</p>
+              </div>
+            </li>
+          </ul>
         </div>
 
-        <form className="contact-form">
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            placeholder="Your Name"
-            onChange={(e)=>{handleChange(e)}}
-            required
-          />
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-row">
+            <label className="field">
+              <span>Name</span>
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                placeholder="Your Name"
+                autoComplete="name"
+                onChange={(e)=>{handleChange(e)}}
+                required
+              />
+            </label>
 
-          <input
-            type="email"
-            name="email"
-            value={form.email}
+            <label className="field">
+              <span>Email</span>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                placeholder="Your Email"
+                autoComplete="email"
+                onChange={(e)=>{handleChange(e)}}
+                required
+              />
+            </label>
+          </div>
 
-            placeholder="Your Email"
-            onChange={(e)=>{handleChange(e)}}
+          <label className="field">
+            <span>Subject</span>
+            <input
+              type="text"
+              name="subject"
+              value={form.subject}
+              placeholder="Subject"
+              onChange={(e)=>{handleChange(e)}}
+              required
+            />
+          </label>
 
-            required
-          />
+          <label className="field">
+            <span>Message</span>
+            <textarea
+              rows="6"
+              name="message"
+              value={form.message}
+              placeholder="Your Message"
+              onChange={(e)=>{handleChange(e)}}
+              required
+            ></textarea>
+          </label>
 
-          <input
-            type="text"
-            name="subject"
-            value={form.subject}
-
-            placeholder="Subject"
-            onChange={(e)=>{handleChange(e)}}
-
-            required
-          />
-
-          <textarea
-            rows="6"
-            name="message"
-            value={form.message}
-
-            placeholder="Your Message"
-            onChange={(e)=>{handleChange(e)}}
-
-            required
-          ></textarea>
-
-          <button type="submit" onClick={(e)=>{handleSubmit(e)}}>
+          <button type="submit" className="btn btn-primary submit-btn" disabled={isloading}>
+            {isloading ? (
+              <span className="spinner-container" aria-hidden="true">
+                <span className="spinner"></span>
+              </span>
+            ) : (
+              <i className="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            )}
             Send Message
-            {isloading?<div className="spinner-container">
-              <div className="spinner"></div>
-          </div>:""}
+            {isloading ? <span className="sr-only">Sending</span> : null}
           </button>
         </form>
 
       </div>
       {
-        ismailsent=="true"?<div className="mail-message">
-        <p>Thank you for reaching out! 🎉</p>
-        <p>Your message has been sent successfully. I'll review it and get back to you as soon as possible.</p>
-        <button onClick={()=>{setmailsent("")}}>cancel</button>
-        </div>:ismailsent=="false"?<div className="mail-message">
-        <p>Something went wrong.</p>
-        <p>Your message couldn't be sent. Please try again later or contact me directly at tejaswinibattula9@gmail.com.</p>
-        <button onClick={()=>{setmailsent("")}}>cancel</button>
+        ismailsent=="true"?<div className="mail-overlay" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
+        <div className="mail-message">
+          <span className="mail-icon success" aria-hidden="true"><i className="fa-solid fa-check"></i></span>
+          <p id="mail-message-title" className="mail-heading">Thank you for reaching out! 🎉</p>
+          <p>Your message has been sent successfully. I&apos;ll review it and get back to you as soon as possible.</p>
+          <button className="btn btn-outline" onClick={()=>{setmailsent("")}}>cancel</button>
+        </div>
+        </div>:ismailsent=="false"?<div className="mail-overlay" role="dialog" aria-modal="true" aria-labelledby="mail-message-title">
+        <div className="mail-message">
+          <span className="mail-icon error" aria-hidden="true"><i className="fa-solid fa-exclamation"></i></span>
+          <p id="mail-message-title" className="mail-heading">Something went wrong.</p>
+          <p>Your message couldn&apos;t be sent. Please try again later or contact me directly at tejaswinibattula9@gmail.com.</p>
+          <button className="btn btn-outline" onClick={()=>{setmailsent("")}}>cancel</button>
+        </div>
       </div>:""
       }
-    </section>
+    </div>
   );
 };
 
