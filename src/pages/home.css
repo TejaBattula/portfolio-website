@@ -194,11 +194,14 @@
   }
 
   .home-right {
-    margin-top: 0px !important;
     align-self: center;
     flex-basis: auto;
     width: 100%;
     max-width: 300px;
+  }
+  .profile-img{
+    margin-top: 0px !important;
+
   }
 
   .hero-caption {
