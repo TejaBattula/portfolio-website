@@ -16,7 +16,7 @@ const Navbar = () => {
     <header className='navbar-wrap'>
       <div className='navbar'>
         <NavLink to='/' className="nav-title" onClick={closeMenu}>
-          Teja <em>Battula</em>
+          Tejaswini <em>Battula</em>
         </NavLink>
         <nav
           id="primary-nav"

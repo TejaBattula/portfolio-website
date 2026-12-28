@@ -5,7 +5,7 @@ import About from './about'
 import Projects from './projects'
 import Contact from './contact'
 
-const roles = ['Aspiring AI/ML Engineer', 'Full Stack Developer', 'B.Tech Student']
+const roles = ['Aspiring AI/ML Engineer', 'Mern Stack Developer', 'B.Tech Student']
 
 export const Home = ({ setmailsent, ismailsent }) => {
   const navigate = useNavigate()
@@ -20,7 +20,7 @@ export const Home = ({ setmailsent, ismailsent }) => {
           </p>
 
           <h1 className="hero-title">
-            Teja <em>Battula</em>
+            Tejaswini <em>Battula</em>
           </h1>
 
           <ul className="hero-roles" aria-label="Roles">
@@ -62,12 +62,12 @@ export const Home = ({ setmailsent, ismailsent }) => {
         </div>
 
         <figure className="home-right">
-          <div className="hero-arch">
-            <img src="main-image.png" alt="Illustrated portrait of Teja Battula" />
-          </div>
+          {/* <div className="hero-arch"> */}
+            <img className="profile-img" src="main-image.png" alt="Illustrated portrait of Teja Battula" width="380"/>
+          {/* </div> */}
           <figcaption className="hero-caption">
             <span>Currently exploring</span>
-            AI &middot; Machine Learning &middot; Data Analytics
+            AI &middot; Machine Learning &middot; and Automations
           </figcaption>
         </figure>
       </div>

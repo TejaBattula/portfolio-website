@@ -1,11 +1,14 @@
 .navbar-wrap {
   position: sticky;
-  top: 0;
+  top: 10px;
   z-index: 50;
-  background: rgba(245, 243, 247, 0.82);
+  background: rgba(229, 229, 230, 0.82);
   backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(15px);
   border-bottom: 1px solid var(--line);
+  width: 90%;
+  border-radius: 25px;
+  margin: 0 auto;
 }
 
 .navbar {

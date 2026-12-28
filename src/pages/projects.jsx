@@ -38,15 +38,17 @@ const projects = [
     tools: ['React', 'Node', 'Express', 'MongoDB', 'Postman'],
     link: 'https://to-do-list-maker59.vercel.app/',
   },
-  {
-    image: 'technologies.png',
-    title: 'Food App',
-    kind: 'Food ordering interface',
-    description:
-      'A responsive ordering app for browsing menu items, viewing details, adding to cart and managing orders through an interactive interface.',
-    tools: ['HTML', 'CSS', 'JavaScript', 'DOM Manipulation', 'Responsive Design'],
-    link: 'https://food-app-49d848.netlify.app',
-  },
+ 
+{
+  image: 'cecportal.png',
+  title: 'CEC Portal',
+  kind: 'Online Examination Platform',
+  description:
+    'An online examination platform designed for RGUKT students to attend examinations digitally, providing a convenient and accessible exam experience.',
+  tools: ['React.js', 'JavaScript', 'HTML', 'CSS', 'Responsive Design'],
+  link: 'https://cec-portal.vercel.app'
+}
+
 ]
 
 const Projects = () => {
@@ -96,6 +98,7 @@ const Projects = () => {
                 aria-label={`View project: ${project.title}`}
               >
                 View project
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 <i className="fa-solid fa-arrow-up-right" aria-hidden="true"></i>
               </a>
             </div>

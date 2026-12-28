@@ -55,7 +55,7 @@
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(60px, 9vw, 112px);
+  font-size: clamp(60px, 7vw, 112px);
   line-height: 0.95;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -203,4 +203,8 @@
   .hero-caption {
     font-size: 17px;
   }
+}
+.profile-img{
+  margin-top: -150px;
+
 }
